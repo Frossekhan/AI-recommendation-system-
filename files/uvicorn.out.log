@@ -1,0 +1,6 @@
+INFO:     127.0.0.1:50653 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57868 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57868 - "GET /css/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62800 - "GET /js/dashboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57868 - "GET /api/job-descriptions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62800 - "GET /api/data/candidates HTTP/1.1" 200 OK
