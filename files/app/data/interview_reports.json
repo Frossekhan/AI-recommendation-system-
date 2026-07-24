@@ -1,0 +1,13 @@
+[
+  {"candidate_id": "C01", "communication": "Excellent", "problem_solving": "Good", "coding": "Excellent", "leadership": "Average", "overall_rating": 9},
+  {"candidate_id": "C02", "communication": "Good", "problem_solving": "Excellent", "coding": "Excellent", "leadership": "Good", "overall_rating": 9},
+  {"candidate_id": "C03", "communication": "Good", "problem_solving": "Good", "coding": "Excellent", "leadership": "Good", "overall_rating": 8},
+  {"candidate_id": "C04", "communication": "Average", "problem_solving": "Good", "coding": "Good", "leadership": "Average", "overall_rating": 7},
+  {"candidate_id": "C05", "communication": "Excellent", "problem_solving": "Good", "coding": "Good", "leadership": "Average", "overall_rating": 8},
+  {"candidate_id": "C06", "communication": "Good", "problem_solving": "Average", "coding": "Good", "leadership": "Average", "overall_rating": 6},
+  {"candidate_id": "C07", "communication": "Good", "problem_solving": "Good", "coding": "Average", "leadership": "Good", "overall_rating": 8},
+  {"candidate_id": "C08", "communication": "Excellent", "problem_solving": "Good", "coding": "Average", "leadership": "Average", "overall_rating": 8},
+  {"candidate_id": "C09", "communication": "Good", "problem_solving": "Excellent", "coding": "Good", "leadership": "Excellent", "overall_rating": 9},
+  {"candidate_id": "C10", "communication": "Good", "problem_solving": "Good", "coding": "Good", "leadership": "Average", "overall_rating": 7}
+]
+

@@ -1,0 +1,18 @@
+Recruitment AI Pipeline Report
+
+Current prototype:
+- JSON data source
+- Offline requirement extraction
+- TF-IDF similarity
+- Skill coverage scoring
+- Business rules
+- Ranking
+- Candidate explanation
+
+Production-ready extension points:
+- PostgreSQL
+- LLM extraction and explanation
+- BGE-M3, OpenAI, or Gemini embeddings
+- FAISS, ChromaDB, Qdrant, or Milvus vector search
+- Recruiter dashboard
+

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "COA",
+    "name": "Company A",
+    "role": "GenAI Developer",
+    "required_skills": ["Python", "Gen AI", "Machine Learning", "FastAPI", "LangChain", "RAG", "Docker"],
+    "min_experience": 2,
+    "min_communication": "Good"
+  },
+  {
+    "id": "COB",
+    "name": "Company B",
+    "role": "Java Backend Developer",
+    "required_skills": ["Java", "Spring Boot", "Microservices"],
+    "min_experience": 2,
+    "min_communication": "Good"
+  },
+  {
+    "id": "COC",
+    "name": "Company C",
+    "role": "Full Stack Developer",
+    "required_skills": ["React", "Node.js", "MongoDB"],
+    "min_experience": 2,
+    "min_communication": "Good"
+  },
+  {
+    "id": "COD",
+    "name": "Company D",
+    "role": "Data Analyst",
+    "required_skills": ["SQL", "Power BI", "Data Analyst"],
+    "min_experience": 2,
+    "min_communication": "Average"
+  },
+  {
+    "id": "COE",
+    "name": "Company E",
+    "role": "DevOps Engineer",
+    "required_skills": ["DevOps", "Docker", "Kubernetes"],
+    "min_experience": 2,
+    "min_communication": "Average"
+  }
+]
+

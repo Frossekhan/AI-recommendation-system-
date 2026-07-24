@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Candidate Matcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF2F1;
+    --card:#FBFCFB;
+    --ink:#17262A;
+    --ink-soft:#4B5C60;
+    --line: rgba(23,38,42,0.14);
+    --amber:#C6841F;
+    --amber-ink:#5A3B0D;
+    --amber-tint:#F6E6CC;
+    --teal:#2B6B6E;
+    --teal-ink:#123234;
+    --teal-tint:#DDEBEA;
+    --red:#A23B2E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter', sans-serif; padding:2.5rem 1.5rem 4rem;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:2.1rem;
+    letter-spacing:-0.01em; margin:0 0 0.15rem;
+  }
+  .kicker{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--teal-ink); margin:0 0 1.6rem;
+  }
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:1.4rem 1.5rem; margin-bottom:1.6rem;
+  }
+  .field-row{display:flex; gap:1rem; flex-wrap:wrap;}
+  .field{flex:1; min-width:220px;}
+  label{
+    display:block; font-size:12px; font-weight:600; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;
+  }
+  select, textarea{
+    width:100%; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-radius:4px;
+    padding:9px 10px;
+  }
+  textarea{min-height:64px; resize:vertical; line-height:1.5;}
+  .tabs{display:flex; gap:6px; margin-bottom:1rem;}
+  .tab{
+    font-family:'JetBrains Mono', monospace; font-size:12px; padding:6px 12px;
+    border:1px solid var(--line); border-radius:4px; cursor:pointer; background:#fff;
+    color:var(--ink-soft);
+  }
+  .tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  button.run{
+    margin-top:1rem; font-family:'JetBrains Mono', monospace; font-weight:700;
+    font-size:13px; letter-spacing:0.04em; text-transform:uppercase;
+    background:var(--ink); color:#fff; border:none; border-radius:4px;
+    padding:11px 20px; cursor:pointer;
+  }
+  button.run:hover{background:#000;}
+  .results-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin:0 0 0.8rem; padding-top:0.4rem;
+  }
+  .results-head h2{font-family:'Fraunces',serif; font-weight:600; font-size:1.3rem; margin:0;}
+  .req-line{font-size:13px; color:var(--ink-soft);}
+  .req-line b{color:var(--ink);}
+  .card{
+    position:relative; background:var(--card); border:1px solid var(--line);
+    border-left:4px solid var(--line); border-radius:4px; padding:1.1rem 1.3rem 1.1rem 1.5rem;
+    margin-bottom:0.85rem;
+  }
+  .card.rank1{border-left-color:var(--amber);}
+  .tab-index{
+    position:absolute; top:-1px; right:16px; font-family:'JetBrains Mono',monospace;
+    font-size:11px; background:var(--ink); color:#fff; padding:2px 8px 4px;
+    border-radius:0 0 4px 4px; letter-spacing:0.05em;
+  }
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;}
+  .name{font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; margin:0;}
+  .meta{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .score-box{text-align:right; flex-shrink:0;}
+  .score{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:1.5rem;
+    color:var(--amber-ink);
+  }
+  .score-label{font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);}
+  .meter{height:5px; background:var(--line); border-radius:3px; margin:10px 0 10px; overflow:hidden;}
+  .meter-fill{height:100%; background:var(--amber);}
+  .skills{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .skill{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 8px;
+    border-radius:3px; background:var(--teal-tint); color:var(--teal-ink);
+  }
+  .skill.missing{background:#F3E4E1; color:var(--red); text-decoration:line-through; opacity:0.85;}
+  .explain{font-size:13px; line-height:1.55; color:var(--ink); margin-top:10px;}
+  .flag{
+    font-size:11.5px; font-family:'JetBrains Mono',monospace; color:var(--red);
+    margin-top:8px;
+  }
+  .empty{font-size:13.5px; color:var(--ink-soft); font-style:italic;}
+  .footnote{font-size:12px; color:var(--ink-soft); margin-top:2rem; line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">AI Recruitment Recommendation System — Demo</p>
+  <h1>Candidate matcher</h1>
+
+  <div class="panel">
+    <div class="tabs">
+      <div class="tab active" data-mode="company" id="tabCompany">Pick a company</div>
+      <div class="tab" data-mode="prompt" id="tabPrompt">Type a request</div>
+    </div>
+
+    <div id="modeCompany" class="field-row">
+      <div class="field">
+        <label for="companySelect">Open role</label>
+        <select id="companySelect"></select>
+      </div>
+    </div>
+
+    <div id="modePrompt" class="field" style="display:none;">
+      <label for="promptInput">Recruiter request</label>
+      <textarea id="promptInput">Recommend the best candidates for our GenAI Developer role. We need strong Python, FastAPI, LangChain, RAG, Docker, and good communication skills. Experience should be at least 2 years.</textarea>
+    </div>
+
+    <button class="run" id="runBtn">Find matches</button>
+  </div>
+
+  <div id="output"></div>
+
+  <p class="footnote">Scoring runs entirely in your browser: 0.7 × skill/role similarity + 0.3 × interview rating, filtered by minimum experience and communication level — the same logic as the Python pipeline, in miniature.</p>
+</div>
+
+<script>
+const CANDIDATES = [
+  {name:"John", skills:["Python","FastAPI","LLM","LangChain","RAG","Docker"], exp:2, projects:["AI Chatbot","Document QA System"], comm:"Excellent", problem:"Good", rating:9},
+  {name:"Priya", skills:["Python","Machine Learning","TensorFlow","GenAI","Data Science","Scikit-learn"], exp:3, projects:["Fraud Detection Model","Recommendation Engine"], comm:"Good", problem:"Excellent", rating:9},
+  {name:"Arjun", skills:["Java","Spring Boot","Microservices","REST API","MySQL"], exp:4, projects:["Payment Gateway Service","Inventory Microservice"], comm:"Good", problem:"Good", rating:8},
+  {name:"Sneha", skills:["Java","Spring","Hibernate","Microservices","Kafka"], exp:2, projects:["Order Management System","Event-Driven Pipeline"], comm:"Average", problem:"Good", rating:7},
+  {name:"Rahul", skills:["React","Node.js","MongoDB","Express","JavaScript"], exp:3, projects:["E-commerce Storefront","Real-time Chat App"], comm:"Excellent", problem:"Good", rating:8},
+  {name:"Divya", skills:["React","Redux","Node.js","MongoDB","GraphQL"], exp:1, projects:["Portfolio CMS","Task Tracker App"], comm:"Good", problem:"Average", rating:6},
+  {name:"Karthik", skills:["SQL","Power BI","Data Analyst","Excel","Tableau"], exp:3, projects:["Sales Dashboard","Customer Churn Analysis"], comm:"Good", problem:"Good", rating:8},
+  {name:"Meena", skills:["Python","SQL","Power BI","Data Visualization","Statistics"], exp:2, projects:["Marketing Analytics Report","KPI Dashboard"], comm:"Excellent", problem:"Good", rating:8},
+  {name:"Vikram", skills:["Docker","Kubernetes","DevOps","AWS","Jenkins","CI/CD"], exp:4, projects:["CI/CD Pipeline Automation","Multi-cluster K8s Setup"], comm:"Good", problem:"Excellent", rating:9},
+  {name:"Anita", skills:["Kubernetes","Docker","Terraform","AWS","DevOps"], exp:2, projects:["Infrastructure as Code Migration","Auto-scaling Setup"], comm:"Good", problem:"Good", rating:7},
+];
+
+const COMPANIES = [
+  {name:"Company A — GenAI Developer", skills:["Python","Gen AI","Machine Learning","FastAPI","LangChain","RAG","Docker"], exp:2, comm:"Good"},
+  {name:"Company B — Java Backend Developer", skills:["Java","Spring Boot","Microservices"], exp:2, comm:"Good"},
+  {name:"Company C — Full Stack Developer", skills:["React","Node.js","MongoDB"], exp:2, comm:"Good"},
+  {name:"Company D — Data Analyst", skills:["SQL","Power BI","Data Analyst"], exp:2, comm:"Average"},
+  {name:"Company E — DevOps Engineer", skills:["DevOps","Docker","Kubernetes"], exp:2, comm:"Average"},
+];
+
+const SKILL_VOCAB = Array.from(new Set(COMPANIES.flatMap(c=>c.skills).concat(CANDIDATES.flatMap(c=>c.skills))));
+const COMM_RANK = {"Average":1,"Good":2,"Excellent":3};
+
+const companySelect = document.getElementById('companySelect');
+COMPANIES.forEach((c,i)=>{
+  const opt = document.createElement('option');
+  opt.value = i; opt.textContent = c.name;
+  companySelect.appendChild(opt);
+});
+
+document.getElementById('tabCompany').onclick = ()=>switchMode('company');
+document.getElementById('tabPrompt').onclick = ()=>switchMode('prompt');
+function switchMode(mode){
+  document.getElementById('tabCompany').classList.toggle('active', mode==='company');
+  document.getElementById('tabPrompt').classList.toggle('active', mode==='prompt');
+  document.getElementById('modeCompany').style.display = mode==='company' ? 'flex' : 'none';
+  document.getElementById('modePrompt').style.display = mode==='prompt' ? 'block' : 'none';
+}
+
+function extractFromPrompt(text){
+  const found = SKILL_VOCAB.filter(s => text.toLowerCase().includes(s.toLowerCase()));
+  const expMatch = text.match(/(\d+)\+?\s*year/i);
+  const commMatch = ["Excellent","Good","Average"].find(l => text.toLowerCase().includes(l.toLowerCase()));
+  let role = "Custom role";
+  const roleMatch = text.match(/for (?:our |a |the )?([A-Za-z0-9 /+.]+?) role/i);
+  if(roleMatch) role = roleMatch[1].trim();
+  return {role, skills: found, exp: expMatch ? parseInt(expMatch[1]) : null, comm: commMatch || null};
+}
+
+function matchScore(cand, req){
+  const reqSkills = req.skills.length ? req.skills : [];
+  const matched = reqSkills.filter(s => cand.skills.some(cs => cs.toLowerCase()===s.toLowerCase()));
+  const missing = reqSkills.filter(s => !matched.includes(s));
+  const skillSim = reqSkills.length ? matched.length / reqSkills.length : 0;
+  const finalScore = 0.7*skillSim + 0.3*(cand.rating/10);
+
+  const reasons = [];
+  let passes = true;
+  if(req.exp !== null && req.exp !== undefined && cand.exp < req.exp){
+    passes = false; reasons.push(`Experience ${cand.exp}y below required ${req.exp}y`);
+  }
+  if(req.comm && (COMM_RANK[cand.comm]||0) < (COMM_RANK[req.comm]||0)){
+    passes = false; reasons.push(`Communication '${cand.comm}' below required '${req.comm}'`);
+  }
+  return {cand, matched, missing, skillSim, finalScore, passes, reasons};
+}
+
+function explain(r, req){
+  const skillStr = r.matched.length ? r.matched.join(", ") : "overlapping general skills";
+  return `${r.cand.name} scores ${r.finalScore.toFixed(2)} for ${req.role || 'this role'} — matched on ${skillStr}, `+
+         `${r.cand.exp} years of experience, ${r.cand.comm.toLowerCase()} communication and ${r.cand.problem.toLowerCase()} problem-solving in interview.`;
+}
+
+document.getElementById('runBtn').onclick = () => {
+  const mode = document.getElementById('tabPrompt').classList.contains('active') ? 'prompt' : 'company';
+  let req;
+  if(mode==='company'){
+    const c = COMPANIES[companySelect.value];
+    req = {role: c.name.split('—')[1]?.trim() || c.name, skills: c.skills, exp: c.exp, comm: c.comm};
+  } else {
+    req = extractFromPrompt(document.getElementById('promptInput').value);
+  }
+
+  const results = CANDIDATES.map(c => matchScore(c, req));
+  const eligible = results.filter(r => r.passes).sort((a,b)=>b.finalScore-a.finalScore).slice(0,3);
+
+  const out = document.getElementById('output');
+  const reqLine = `<div class="req-line">Requirements read as — role: <b>${req.role||'n/a'}</b>, skills: <b>${(req.skills||[]).join(', ')||'none detected'}</b>, min experience: <b>${req.exp ?? 'n/a'}</b>, min communication: <b>${req.comm ?? 'n/a'}</b></div>`;
+
+  if(!eligible.length){
+    out.innerHTML = `<div class="results-head"><h2>Shortlist</h2></div>${reqLine}<p class="empty" style="margin-top:1rem;">No candidates passed business rules for this role.</p>`;
+    return;
+  }
+
+  const cards = eligible.map((r,i) => {
+    const skillTags = (req.skills||[]).map(s => {
+      const isMatched = r.matched.includes(s);
+      return `<span class="skill ${isMatched?'':'missing'}">${s}</span>`;
+    }).join('');
+    return `
+      <div class="card ${i===0?'rank1':''}">
+        <div class="tab-index">#${i+1}</div>
+        <div class="card-top">
+          <div>
+            <p class="name">${r.cand.name}</p>
+            <p class="meta">${r.cand.exp} yrs experience · ${r.cand.projects.join(' · ')}</p>
+          </div>
+          <div class="score-box">
+            <div class="score">${r.finalScore.toFixed(2)}</div>
+            <div class="score-label">match score</div>
+          </div>
+        </div>
+        <div class="meter"><div class="meter-fill" style="width:${Math.round(r.skillSim*100)}%"></div></div>
+        <div class="skills">${skillTags}</div>
+        <div class="explain">${explain(r, req)}</div>
+      </div>`;
+  }).join('');
+
+  out.innerHTML = `<div class="results-head"><h2>Shortlist</h2></div>${reqLine}<div style="margin-top:1rem;">${cards}</div>`;
+};
+
+document.getElementById('runBtn').click();
+</script>
+</body>
+</html>

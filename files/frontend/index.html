@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recruitment AI Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">RA</div>
+      <div>
+        <h1>Recruitment AI</h1>
+        <span>Recruiter Console</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#recommendations" class="active">Recommendations</a>
+      <a href="#candidate-view">Resume Viewer</a>
+      <a href="#skill-gap">Skill Gap</a>
+      <a href="#analytics">Hiring Analytics</a>
+      <a href="#chat">AI Chat</a>
+      <a href="#history">History</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Live matching workspace</p>
+        <h2>AI Candidate Recommendation Dashboard</h2>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        Offline AI Prototype
+      </div>
+    </header>
+
+    <section class="command-center">
+      <div class="upload-section">
+        <div class="upload-box">
+          <h4>Upload Resume</h4>
+          <input type="file" id="resume-upload" accept=".pdf,.docx,.doc">
+          <button id="upload-resume" class="secondary">Upload Resume</button>
+          <span id="resume-status"></span>
+        </div>
+        <div class="upload-box">
+          <h4>Upload Job Description</h4>
+          <input type="file" id="jd-upload" accept=".pdf,.docx,.txt">
+          <input type="text" id="jd-company" placeholder="Company Name">
+          <button id="upload-jd" class="secondary">Upload JD</button>
+          <span id="jd-status"></span>
+        </div>
+      </div>
+      
+      <label for="company-select">Or Select Existing JD</label>
+      <select id="company-select"></select>
+      <label for="prompt">Recruiter Prompt</label>
+      <textarea id="prompt" rows="4">Recommend the best candidates for our GenAI Developer role. We need strong Python, FastAPI, LangChain, RAG, Docker, and good communication skills. Experience should be at least 2 years.</textarea>
+      <div class="actions">
+        <button id="run-match">Run AI Match</button>
+        <button id="load-company" class="secondary">Use Selected JD</button>
+        <button id="download-report" class="secondary">Download Report</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="analytics">
+      <article>
+        <span>Eligible</span>
+        <strong id="eligible-count">0</strong>
+      </article>
+      <article>
+        <span>Best Score</span>
+        <strong id="best-score">0.000</strong>
+      </article>
+      <article>
+        <span>Avg Skill Fit</span>
+        <strong id="avg-skill">0%</strong>
+      </article>
+      <article>
+        <span>Filtered</span>
+        <strong id="filtered-count">0</strong>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel recommendations" id="recommendations">
+        <div class="panel-title">
+          <h3>Top Recommendations</h3>
+          <select id="fit-filter">
+            <option value="all">All Fits</option>
+            <option value="Strong Fit">Strong Fit</option>
+            <option value="Good Fit">Good Fit</option>
+            <option value="Partial Fit">Partial Fit</option>
+          </select>
+        </div>
+        <div class="table">
+          <div class="table-head">
+            <span>Candidate</span>
+            <span>Fit</span>
+            <span>Score</span>
+            <span>Skills</span>
+            <span>Rating</span>
+          </div>
+          <div id="result-list"></div>
+        </div>
+      </article>
+
+      <article class="panel candidate-view" id="candidate-view">
+        <div class="panel-title">
+          <h3>Candidate Snapshot</h3>
+          <span id="selected-id">Select a row</span>
+        </div>
+        <div id="candidate-detail" class="empty-state">
+          Run a match and select a candidate.
+        </div>
+      </article>
+
+      <article class="panel" id="skill-gap">
+        <div class="panel-title">
+          <h3>Skill Gap Radar</h3>
+          <span id="skill-count">0 skills</span>
+        </div>
+        <canvas id="skill-chart" width="420" height="260"></canvas>
+      </article>
+
+      <article class="panel" id="chat">
+        <div class="panel-title">
+          <h3>AI Recruiter Chat</h3>
+          <span>Local demo</span>
+        </div>
+        <div id="chat-log" class="chat-log"></div>
+        <div class="chat-input">
+          <input id="chat-question" placeholder="Ask for gaps, questions, or email draft">
+          <button id="ask-ai">Ask</button>
+        </div>
+      </article>
+
+      <article class="panel history" id="history">
+        <div class="panel-title">
+          <h3>Recommendation History</h3>
+          <span id="history-count">0 runs</span>
+        </div>
+        <div id="history-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

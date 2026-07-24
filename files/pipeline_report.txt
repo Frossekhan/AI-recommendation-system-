@@ -1,0 +1,80 @@
+
+############ PART 1: Structured Company JDs -> Recommendations ############
+
+==============================================================================
+Company A — GenAI Developer
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'GenAI Developer', 'skills': ['Python', 'Gen AI', 'Machine Learning', 'FastAPI', 'LangChain', 'RAG', 'Docker'], 'experience': 2, 'communication': 'Good'}
+
+#1 John (C01) — score 0.691 [similarity 0.601, rating 9/10]
+    John is recommended for GenAI Developer with a match score of 0.691 (semantic similarity 0.601, interview rating 9/10). Strong alignment on Python, FastAPI, LangChain, RAG, Docker, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: Gen AI, Machine Learning.
+#2 Priya (C02) — score 0.485 [similarity 0.307, rating 9/10]
+    Priya is recommended for GenAI Developer with a match score of 0.485 (semantic similarity 0.307, interview rating 9/10). Strong alignment on Python, Machine Learning, 3 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: Gen AI, FastAPI, LangChain, RAG, Docker.
+#3 Vikram (C09) — score 0.32 [similarity 0.072, rating 9/10]
+    Vikram is recommended for GenAI Developer with a match score of 0.32 (semantic similarity 0.072, interview rating 9/10). Strong alignment on Docker, 4 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: Python, Gen AI, Machine Learning, FastAPI, LangChain, RAG.
+
+==============================================================================
+Company B — Java Backend Developer
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'Java Backend Developer', 'skills': ['Java', 'Spring Boot', 'Microservices'], 'experience': 2, 'communication': 'Good'}
+
+#1 Arjun (C03) — score 0.666 [similarity 0.609, rating 8/10]
+    Arjun is recommended for Java Backend Developer with a match score of 0.666 (semantic similarity 0.609, interview rating 8/10). Strong alignment on Java, Spring Boot, Microservices, 4 years of relevant experience, and good communication with good problem-solving in the interview.
+#2 Vikram (C09) — score 0.28 [similarity 0.014, rating 9/10]
+    Vikram is recommended for Java Backend Developer with a match score of 0.28 (semantic similarity 0.014, interview rating 9/10). Strong alignment on relevant overlapping skills, 4 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: Java, Spring Boot, Microservices.
+#3 John (C01) — score 0.279 [similarity 0.013, rating 9/10]
+    John is recommended for Java Backend Developer with a match score of 0.279 (semantic similarity 0.013, interview rating 9/10). Strong alignment on relevant overlapping skills, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: Java, Spring Boot, Microservices.
+
+==============================================================================
+Company C — Full Stack Developer
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'Full Stack Developer', 'skills': ['React', 'Node.js', 'MongoDB'], 'experience': 2, 'communication': 'Good'}
+
+#1 Rahul (C05) — score 0.683 [similarity 0.633, rating 8/10]
+    Rahul is recommended for Full Stack Developer with a match score of 0.683 (semantic similarity 0.633, interview rating 8/10). Strong alignment on React, Node.js, MongoDB, 3 years of relevant experience, and excellent communication with good problem-solving in the interview.
+#2 Vikram (C09) — score 0.281 [similarity 0.015, rating 9/10]
+    Vikram is recommended for Full Stack Developer with a match score of 0.281 (semantic similarity 0.015, interview rating 9/10). Strong alignment on relevant overlapping skills, 4 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: React, Node.js, MongoDB.
+#3 John (C01) — score 0.28 [similarity 0.014, rating 9/10]
+    John is recommended for Full Stack Developer with a match score of 0.28 (semantic similarity 0.014, interview rating 9/10). Strong alignment on relevant overlapping skills, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: React, Node.js, MongoDB.
+
+==============================================================================
+Company D — Data Analyst
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'Data Analyst', 'skills': ['SQL', 'Power BI', 'Data Analyst'], 'experience': 2, 'communication': 'Average'}
+
+#1 Karthik (C07) — score 0.738 [similarity 0.712, rating 8/10]
+    Karthik is recommended for Data Analyst with a match score of 0.738 (semantic similarity 0.712, interview rating 8/10). Strong alignment on SQL, Power BI, Data Analyst, 3 years of relevant experience, and good communication with good problem-solving in the interview.
+#2 Meena (C08) — score 0.603 [similarity 0.518, rating 8/10]
+    Meena is recommended for Data Analyst with a match score of 0.603 (semantic similarity 0.518, interview rating 8/10). Strong alignment on SQL, Power BI, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: Data Analyst.
+#3 Priya (C02) — score 0.347 [similarity 0.11, rating 9/10]
+    Priya is recommended for Data Analyst with a match score of 0.347 (semantic similarity 0.11, interview rating 9/10). Strong alignment on relevant overlapping skills, 3 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: SQL, Power BI, Data Analyst.
+
+==============================================================================
+Company E — DevOps Engineer
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'DevOps Engineer', 'skills': ['DevOps', 'Docker', 'Kubernetes'], 'experience': 2, 'communication': 'Average'}
+
+#1 Anita (C10) — score 0.626 [similarity 0.594, rating 7/10]
+    Anita is recommended for DevOps Engineer with a match score of 0.626 (semantic similarity 0.594, interview rating 7/10). Strong alignment on DevOps, Docker, Kubernetes, 2 years of relevant experience, and good communication with good problem-solving in the interview.
+#2 Vikram (C09) — score 0.577 [similarity 0.438, rating 9/10]
+    Vikram is recommended for DevOps Engineer with a match score of 0.577 (semantic similarity 0.438, interview rating 9/10). Strong alignment on DevOps, Docker, Kubernetes, 4 years of relevant experience, and good communication with excellent problem-solving in the interview.
+#3 John (C01) — score 0.371 [similarity 0.145, rating 9/10]
+    John is recommended for DevOps Engineer with a match score of 0.371 (semantic similarity 0.145, interview rating 9/10). Strong alignment on Docker, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: DevOps, Kubernetes.
+
+
+############ PART 2: Natural-Language Recruiter Prompt ############
+
+HR Prompt: "Recommend the best candidates for our GenAI Developer role. We need strong Python, FastAPI, LangChain, RAG, Docker, and good communication skills. Experience should be at least 2 years."
+
+==============================================================================
+GenAI Developer — from natural language prompt
+------------------------------------------------------------------------------
+Extracted requirements: {'role': 'Genai Developer', 'skills': ['Docker', 'FastAPI', 'GenAI', 'LangChain', 'Python', 'RAG'], 'experience': 2, 'communication': 'Good', 'raw_prompt': 'Recommend the best candidates for our GenAI Developer role. We need strong Python, FastAPI, LangChain, RAG, Docker, and good communication skills. Experience should be at least 2 years.'}
+
+#1 John (C01) — score 0.736 [similarity 0.666, rating 9/10]
+    John is recommended for Genai Developer with a match score of 0.736 (semantic similarity 0.666, interview rating 9/10). Strong alignment on Docker, FastAPI, LangChain, Python, RAG, 2 years of relevant experience, and excellent communication with good problem-solving in the interview. Gaps to probe in interview: GenAI.
+#2 Priya (C02) — score 0.437 [similarity 0.239, rating 9/10]
+    Priya is recommended for Genai Developer with a match score of 0.437 (semantic similarity 0.239, interview rating 9/10). Strong alignment on GenAI, Python, 3 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: Docker, FastAPI, LangChain, RAG.
+#3 Vikram (C09) — score 0.33 [similarity 0.086, rating 9/10]
+    Vikram is recommended for Genai Developer with a match score of 0.33 (semantic similarity 0.086, interview rating 9/10). Strong alignment on Docker, 4 years of relevant experience, and good communication with excellent problem-solving in the interview. Gaps to probe in interview: FastAPI, GenAI, LangChain, Python, RAG.
+
